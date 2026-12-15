@@ -1,0 +1,134 @@
+.dock-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 700;
+}
+
+.dock {
+  pointer-events: auto;
+  height: 66px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 0 10px 8px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  box-shadow: 0 0 0 0.5px rgba(20, 20, 30, 0.08), 0 14px 40px rgba(20, 20, 30, 0.18);
+}
+
+.os[data-tone='dark'] .dock {
+  background: rgba(40, 40, 48, 0.36);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.dock__item {
+  position: relative;
+  flex: none;
+  display: block;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dock__tile {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 앱 타일 공통 */
+.app-tile {
+  display: grid;
+  place-items: center;
+  border-radius: 24%;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -1px 0 rgba(0, 0, 0, 0.12), 0 4px 10px rgba(20, 20, 30, 0.18);
+}
+
+.dock__label {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translate(-50%, 4px);
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ink);
+  background: rgba(250, 249, 246, 0.9);
+  border: 0.5px solid rgba(20, 20, 30, 0.12);
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s, transform 0.16s var(--ease-out);
+}
+
+.dock__label.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.dock__dot {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.2s, transform 0.25s var(--ease-out);
+}
+
+.os[data-tone='dark'] .dock__dot {
+  background: #fff;
+}
+
+.dock__dot.is-on {
+  opacity: 0.85;
+  transform: scale(1);
+}
+
+/* ---------- 최소화된 창 ---------- */
+.dock__divider {
+  align-self: center;
+  width: 1px;
+  height: 46px;
+  margin: 0 4px 0 2px;
+  transform: translateY(4px);
+  background: rgba(20, 20, 30, 0.16);
+}
+
+.os[data-tone='dark'] .dock__divider {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.dock__slot {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+}
+
+.dock__mini {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 24%;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 0 0.5px rgba(20, 20, 30, 0.1), 0 4px 10px rgba(20, 20, 30, 0.12);
+}
+
+.dock__mini .item-icon {
+  width: 82%;
+  height: 82%;
+  filter: none;
+}

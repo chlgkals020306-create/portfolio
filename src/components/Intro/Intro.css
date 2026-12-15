@@ -1,0 +1,242 @@
+/* ---------- 1. Boot ---------- */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+  background: #0c0c0e;
+  color: #f4f3f0;
+  --brand-mark-ink: #0c0c0e;
+  cursor: default;
+}
+
+.boot__mark {
+  filter: drop-shadow(0 0 28px rgba(255, 106, 43, 0.18));
+}
+
+.boot__bar {
+  width: 168px;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.boot__bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #f4f3f0;
+}
+
+/* ---------- 2. Login ---------- */
+.login {
+  position: fixed;
+  inset: 0;
+  z-index: 1900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9vh 24px 7vh;
+  color: #fff;
+  background: rgba(20, 18, 24, 0.22);
+  backdrop-filter: blur(36px) saturate(140%);
+  -webkit-backdrop-filter: blur(36px) saturate(140%);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.18);
+  cursor: default;
+}
+
+.login__clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.login__date {
+  font-size: 18px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.login__time {
+  font-size: clamp(72px, 11vw, 112px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.login__user {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4vh;
+}
+
+.login__avatar {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(140deg, #ffb38a, var(--accent));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.login__avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.login__avatar span {
+  font-size: 40px;
+  font-weight: 800;
+  text-shadow: none;
+}
+
+/* 아바타를 감싸며 그려지는 진행 링 */
+.login__ring {
+  position: absolute;
+  inset: -7px;
+  width: calc(100% + 14px);
+  height: calc(100% + 14px);
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.login__name {
+  margin-top: 6px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.login__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.16);
+  border: 0.5px solid rgba(255, 255, 255, 0.24);
+}
+
+.login__dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.login__dots i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: login-dot 1s infinite ease-in-out;
+}
+
+.login__dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.login__dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes login-dot {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.login__hint {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* ---------- 3. 바탕화면 등장 ---------- */
+.os:not(.is-on) .wallpaper {
+  transform: scale(1.06);
+}
+
+.os.is-on .wallpaper {
+  transform: scale(1);
+  transition: transform 1.3s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.6s;
+}
+
+.os.is-on .dicon {
+  animation: icon-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.25s + var(--i, 0) * 0.05s);
+}
+
+@keyframes icon-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os.is-on .dicon {
+    animation: none;
+  }
+  .os:not(.is-on) .wallpaper {
+    transform: none;
+  }
+}
+
+/* 메뉴바는 위에서, Dock 은 아래에서 */
+.os.is-on .menubar {
+  animation: slide-down 0.6s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.os.is-on .dock-wrap,
+.os.is-on .mobile-dock {
+  animation: slide-up 0.7s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.os.is-on .mobile-status,
+.os.is-on .mobile-hero {
+  animation: icon-in 0.6s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes slide-down {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(140%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os.is-on .menubar,
+  .os.is-on .dock-wrap,
+  .os.is-on .mobile-dock,
+  .os.is-on .mobile-status,
+  .os.is-on .mobile-hero {
+    animation: none;
+  }
+}

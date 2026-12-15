@@ -1,0 +1,107 @@
+.ql-layer {
+  position: absolute;
+  inset: var(--menubar-h) 0 90px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 600;
+}
+
+.quicklook {
+  pointer-events: auto;
+  width: min(520px, calc(100vw - 48px));
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background: rgba(251, 250, 248, 0.9);
+  backdrop-filter: blur(34px) saturate(180%);
+  -webkit-backdrop-filter: blur(34px) saturate(180%);
+  border: 0.5px solid rgba(20, 20, 30, 0.12);
+  box-shadow: var(--shadow-lg);
+  outline: none;
+  overflow: hidden;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.quicklook__bar {
+  height: 40px;
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 12px;
+  border-bottom: 0.5px solid var(--hairline);
+  user-select: none;
+}
+
+.quicklook__close {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+  background: rgba(20, 20, 30, 0.07);
+  transition: background 0.12s, color 0.12s;
+}
+
+.quicklook__close:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.quicklook__title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.quicklook__hint {
+  justify-self: end;
+  font-size: 11px;
+  color: var(--ink-3);
+}
+
+.quicklook__body {
+  padding: 22px 24px 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ---------- Mobile: bottom sheet ---------- */
+.ql-layer--mobile {
+  inset: 0;
+  place-items: end center;
+  z-index: 850;
+}
+
+.ql-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 20, 30, 0.28);
+  pointer-events: auto;
+}
+
+.quicklook--mobile {
+  position: relative;
+  width: 100%;
+  max-height: 82vh;
+  border-radius: 22px 22px 0 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(251, 250, 248, 0.96);
+}
+
+.quicklook--mobile .quicklook__bar {
+  height: 48px;
+}
+
+.quicklook--mobile .quicklook__close {
+  width: 28px;
+  height: 28px;
+}
+
+.quicklook--mobile .ql-finder {
+  grid-template-columns: repeat(3, 1fr);
+}

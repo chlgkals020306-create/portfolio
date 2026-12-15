@@ -1,0 +1,122 @@
+.mobile {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) 0 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.mobile-status {
+  flex: none;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.mobile-status__icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.os[data-tone='dark'] .mobile-status,
+.os[data-tone='dark'] .mobile-hero,
+.os[data-tone='dark'] .mobile-tile {
+  color: #fff;
+}
+
+.mobile-hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 22px 8px;
+  --brand-mark-ink: #fbfaf8;
+}
+
+.os[data-tone='dark'] .mobile-hero {
+  --brand-mark-ink: #1d1e22;
+}
+
+.mobile-hero h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.mobile-hero p {
+  margin: 1px 0 0;
+  font-size: 13px;
+  opacity: 0.65;
+}
+
+.mobile-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-content: start;
+  gap: 20px 6px;
+  padding: 24px 14px 130px;
+}
+
+@media (min-width: 480px) {
+  .mobile-grid {
+    grid-template-columns: repeat(4, 104px);
+    justify-content: center;
+  }
+}
+
+.mobile-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  border-radius: 16px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+  min-height: 96px;
+}
+
+.mobile-tile.is-active {
+  background: rgba(20, 20, 30, 0.08);
+}
+
+.mobile-dock {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 8px 12px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  box-shadow: 0 12px 34px rgba(20, 20, 30, 0.18);
+  z-index: 700;
+}
+
+.os[data-tone='dark'] .mobile-dock {
+  background: rgba(40, 40, 48, 0.4);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.mobile-dock__item {
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}

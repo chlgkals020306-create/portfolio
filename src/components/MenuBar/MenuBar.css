@@ -1,0 +1,359 @@
+.menubar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--menubar-h);
+  z-index: 800;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  font-size: 13px;
+  color: var(--ink);
+  --menubar-bg-solid: #f4f2ee;
+  --brand-mark-ink: #fbfaf8;
+}
+
+/* 배경을 ::before 로 분리 — 부모에 backdrop-filter 가 있으면 드롭다운의 블러가 깨지기 때문 */
+.menubar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(251, 250, 248, 0.5);
+  backdrop-filter: blur(26px) saturate(170%);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  box-shadow: 0 0.5px 0 rgba(20, 20, 30, 0.08);
+}
+
+.os[data-tone='dark'] .menubar::before {
+  background: rgba(22, 22, 28, 0.38);
+  box-shadow: 0 0.5px 0 rgba(255, 255, 255, 0.06);
+}
+
+.os[data-tone='dark'] .menubar {
+  color: #f4f3f0;
+  --menubar-bg-solid: #26262c;
+  --brand-mark-ink: #1d1e22;
+}
+
+.menubar__left,
+.menubar__right {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 1px;
+}
+
+.menubar__menu {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.menubar__trigger {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  transition: background 0.12s;
+}
+
+.menubar__trigger.is-brand {
+  font-weight: 700;
+  padding-right: 11px;
+}
+
+.menubar__brand-name {
+  letter-spacing: -0.01em;
+}
+
+.menubar__trigger:hover,
+.menubar__trigger.is-open {
+  background: rgba(20, 20, 30, 0.08);
+}
+
+.os[data-tone='dark'] .menubar__trigger:hover,
+.os[data-tone='dark'] .menubar__trigger.is-open {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.menubar__status {
+  padding: 0 8px;
+}
+
+.menubar__pct {
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+.menubar__clock {
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.menubar__date {
+  font-weight: 500;
+}
+
+.menubar__time {
+  font-weight: 600;
+  min-width: 5.6em;
+  text-align: right;
+}
+
+.brand-mark {
+  display: block;
+}
+
+/* ---------- Dropdown ---------- */
+.dropdown,
+.popover {
+  position: absolute;
+  top: calc(100% + 1px);
+  min-width: 230px;
+  padding: 5px;
+  border-radius: 11px;
+  color: var(--ink);
+  background: rgba(250, 249, 246, 0.86);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  border: 0.5px solid rgba(20, 20, 30, 0.14);
+  box-shadow: var(--shadow-lg);
+  transform-origin: top left;
+  z-index: 10;
+}
+
+.dropdown--left {
+  left: 0;
+}
+
+.dropdown__item {
+  width: 100%;
+  height: 25px;
+  display: grid;
+  grid-template-columns: 16px 1fr auto;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px 0 6px;
+  border-radius: 6px;
+  text-align: left;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.dropdown__item:not(:disabled):hover,
+.dropdown__item:not(:disabled):focus-visible {
+  background: var(--highlight);
+  color: #fff;
+  outline: none;
+}
+
+.dropdown__item:disabled {
+  color: rgba(20, 20, 30, 0.32);
+}
+
+.dropdown__check {
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+
+.dropdown__item:hover .dropdown__check {
+  color: #fff;
+}
+
+.dropdown__shortcut {
+  font-size: 12px;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+  padding-left: 18px;
+}
+
+.dropdown__item:not(:disabled):hover .dropdown__shortcut {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.dropdown__sep {
+  height: 1px;
+  margin: 5px 8px;
+  background: var(--hairline);
+}
+
+.dropdown__heading {
+  padding: 4px 10px 2px 26px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Status popovers ---------- */
+.popover {
+  right: 0;
+  left: auto;
+  min-width: 250px;
+  padding: 12px 14px;
+  transform-origin: top right;
+  font-size: 13px;
+}
+
+.popover__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.popover__row--title {
+  font-weight: 700;
+}
+
+.popover__sep {
+  height: 1px;
+  margin: 10px 0;
+  background: var(--hairline);
+}
+
+.popover__list {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.popover__list div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.popover__list dt {
+  color: var(--ink-2);
+}
+
+.popover__list dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.popover__note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+.pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(20, 20, 30, 0.08);
+  color: var(--ink-2);
+}
+
+.pill--on {
+  background: rgba(52, 199, 89, 0.16);
+  color: #1f8a3f;
+}
+
+.meter {
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(20, 20, 30, 0.1);
+  overflow: hidden;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #34c759;
+  transition: width 0.4s var(--ease-out);
+}
+
+.meter span.is-low {
+  background: #ff453a;
+}
+
+/* ---------- Clock / calendar ---------- */
+.popover--calendar {
+  min-width: 258px;
+}
+
+.clock-big {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 10px;
+}
+
+.calendar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.calendar__nav {
+  display: flex;
+  gap: 2px;
+}
+
+.calendar__nav button {
+  width: 24px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--ink-2);
+}
+
+.calendar__nav button:hover:not(:disabled) {
+  background: rgba(20, 20, 30, 0.08);
+}
+
+.calendar__nav button:disabled {
+  opacity: 0.3;
+}
+
+.calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar__dow {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  padding-bottom: 3px;
+}
+
+.calendar__day {
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.calendar__day.is-sun {
+  color: #d9542b;
+}
+
+.calendar__day.is-today {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
